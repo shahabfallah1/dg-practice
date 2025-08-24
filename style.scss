@@ -1,0 +1,893 @@
+// -----------------------------
+// متغیرها
+// -----------------------------
+$primary-color: #ef4056;
+$secondary-color: #3b82f6;
+$accent-color: #fbbf24;
+$text-dark: #212122;
+$text-light: #ffffff;
+$text-gray: #4b5563;
+$text-gray-light: #6b7280;
+$text-gray-dark: #1f2937;
+$bg-light: #f0efea;
+$bg-dark: #1f2937;
+$bg-gray: #817878;
+$border-color: #ddd;
+$shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-strong: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+$font-family-primary: "Doran FaNum", sans-serif;
+$font-size-base: 14px;
+$line-height-base: 1.6;
+
+$container-max-width: 1200px;
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+// -----------------------------
+// میکسین‌ها
+// -----------------------------
+@mixin font-face($family, $weight, $style: normal, $path) {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    font-style: $style;
+    src: url("#{$path}.woff") format("woff"),
+         url("#{$path}.woff2") format("woff2");
+  }
+}
+
+// -----------------------------
+// فونت‌ها
+// -----------------------------
+@include font-face("Doran FaNum", 100, normal, "./fonts/woff/DoranFaNum-Thin");
+@include font-face("Doran FaNum", 300, normal, "./fonts/woff/DoranFaNum-Light");
+@include font-face("Doran FaNum", normal, normal, "./fonts/woff/DoranFaNum-Regular");
+@include font-face("Doran FaNum", 500, normal, "./fonts/woff/DoranFaNum-Medium");
+@include font-face("Doran FaNum", bold, normal, "./fonts/woff/DoranFaNum-Bold");
+@include font-face("Doran FaNum", 800, normal, "./fonts/woff/DoranFaNum-ExtraBold");
+
+// -----------------------------
+// ریست و تنظیمات کلی
+// -----------------------------
+* {
+  font-family: $font-family-primary;
+  box-sizing: border-box;
+}
+
+body {
+  line-height: $line-height-base;
+  background-color: $bg-gray;
+  color: $text-dark;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// -----------------------------
+// کانتینر
+// -----------------------------
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+// -----------------------------
+// بالای صفحه (Top Bar)
+// -----------------------------
+.top-bar {
+  background-color: rgba(40, 211, 154, 0.8);
+  color: $text-light;
+  padding: 8px 0;
+
+  &-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &-links {
+    display: flex;
+    align-items: center;
+
+    a {
+      margin-left: 15px;
+      font-size: $font-size-base;
+      color: $text-light;
+
+      &:hover {
+        color: $text-light;
+      }
+    }
+
+    .Separator {
+      color: #6b7280;
+      margin: 0 10px;
+    }
+  }
+}
+
+// -----------------------------
+// هدر
+// -----------------------------
+.header {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 15px 0;
+
+  &-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.Logo {
+  font-size: 30px;
+  font-weight: 700;
+  color: $primary-color;
+}
+
+.search-bar {
+  flex: 1;
+  margin: 0 20px;
+  position: relative;
+
+  input {
+    width: 97%;
+    padding: 10px 15px;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: $font-size-base;
+    outline: none;
+
+    &:focus {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+  }
+
+  button {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: $text-gray-light;
+    cursor: pointer;
+  }
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+
+  a {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    color: $text-gray;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.user-action {
+  i {
+    font-size: 18px;
+    margin-left: 5px;
+  }
+}
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: $primary-color;
+  color: $text-light;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// -----------------------------
+// ناوبری
+// -----------------------------
+.nav {
+  margin-top: 15px;
+
+  &-list {
+    display: flex;
+    align-items: center;
+  }
+
+  &-item {
+    margin-left: 20px;
+    position: relative;
+
+    &:hover {
+      .mega-menu {
+        display: block;
+      }
+    }
+  }
+
+  &-link {
+    color: $text-gray;
+    font-weight: 500;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    i {
+      margin-left: 5px;
+    }
+  }
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100vw;
+  background-color: white;
+  box-shadow: $shadow-strong;
+  z-index: 100;
+  display: none;
+
+  &-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: $container-max-width;
+    margin: 0 auto;
+  }
+
+  &-column {
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: $text-gray-dark;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      li {
+        margin-bottom: 8px;
+
+        a {
+          color: $text-gray-light;
+          font-size: $font-size-base;
+
+          &:hover {
+            color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+// -----------------------------
+// محتوای اصلی
+// -----------------------------
+.main-content {
+  padding: 20px 0;
+}
+
+.slider-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  box-shadow: $shadow-medium;
+}
+
+.slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slider-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.slider-nav {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+
+  &-item {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+
+    &:first-child {
+      background-color: white;
+    }
+  }
+}
+
+// -----------------------------
+// ویژگی‌ها
+// -----------------------------
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-top: 20px;
+  margin-left: 5px;
+  margin-right: 5px;
+
+  .feature-card {
+    background-color: rgba(238, 238, 232, 0.74);
+    border-radius: $border-radius;
+    padding: 20px;
+    text-align: center;
+    box-shadow: $shadow-light;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: rotateY(30deg) scale(1);
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: $secondary-color;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: $text-gray-dark;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: #030303;
+    }
+  }
+}
+
+// -----------------------------
+// بخش‌ها
+// -----------------------------
+.section {
+  background: linear-gradient(45deg, #05eebb 0%, $primary-color 100%);
+  border-radius: $border-radius;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: $shadow-light;
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  &-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text-light;
+  }
+
+  &-link {
+    color: $secondary-color;
+    font-size: $font-size-base;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: #e5e7eb;
+    }
+
+    i {
+      margin-right: 5px;
+    }
+  }
+}
+
+// -----------------------------
+// دسته‌بندی‌ها
+// -----------------------------
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+}
+
+.categories-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &:hover {
+    .categories-icon {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+.categories-icon {
+  width: 100px;
+  height: 70px;
+  border-radius: 65%;
+  border: double rgba(255, 0, 0, 0.767);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+  background-color: rgba(247, 244, 244, 0.575);
+
+  .fa-mobile-alt { color: red; width: 25px; }
+  .fa-laptop { color: #d8db08; }
+  .fa-tshirt { color: #041da8; width: 25px; }
+  .fa-blender { color: #af03a1; width: 25px; }
+  .fa-gamepad { color: #06cf9d; width: 25px; }
+  .fa-heartbeat { color: #ff6600; width: 35px; }
+  .fa-baby { color: green; width: 25px; }
+  .fa-elllipsis { color: #0c0e0e; }
+}
+
+.categories-name {
+  font-size: 14px;
+  color: #411f3b;
+}
+
+// -----------------------------
+// پیشنهاد شگفت‌انگیز
+// -----------------------------
+.amazing-offer {
+  background: linear-gradient(90deg, $primary-color 0%, #a15757 100%);
+  border-radius: $border-radius;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: $shadow-light;
+  color: rgba(255, 255, 255, 0.8);
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  &-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .more {
+    color: #fdfdfd;
+    font-size: 17px;
+
+    .fa-chevron-left {
+      margin-right: 12px;
+    }
+  }
+}
+
+// -----------------------------
+// محصولات
+// -----------------------------
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.product-card {
+  background-color: #d5e6dc;
+  border-radius: $border-radius;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-30px);
+    box-shadow: 0 10px 15px -3px rgba(187, 35, 35, 0.55);
+  }
+}
+
+.product-image {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: $primary-color;
+  color: $text-light;
+  border-radius: 16px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-gray-dark;
+  margin-bottom: 10px;
+  height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.product-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price-old {
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+.price-current {
+  color: $text-gray-dark;
+  font-weight: 700;
+}
+
+.wishlist-btn {
+  color: $primary-color;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+// -----------------------------
+// برندها
+// -----------------------------
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.brand-item {
+  background-color: $bg-light;
+  border-radius: $border-radius;
+  padding: 15px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(59, 57, 57, 0.7);
+  }
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.brand-name-fa {
+  font-size: 14px;
+  color: #000;
+}
+
+// -----------------------------
+// وبلاگ
+// -----------------------------
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.blog-card {
+  background-color: white;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow-light;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 3, 0, 0.925);
+  }
+}
+
+.blog-image {
+  height: 200px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.blog-content {
+  padding: 15px;
+}
+
+.blog-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-gray-dark;
+  margin-bottom: 10px;
+}
+
+.blog-excerpt {
+  font-size: 14px;
+  color: $text-gray-light;
+  margin-bottom: 10px;
+}
+
+.blog-meta {
+  display: flex;
+  align-items: center;
+  color: #9ca3af;
+  font-size: 12px;
+
+  i {
+    margin-left: 5px;
+  }
+}
+
+// -----------------------------
+// خبرنامه
+// -----------------------------
+.newsletter {
+  background-color: $secondary-color;
+  padding: 40px 0;
+  margin-bottom: 30px;
+  color: $text-light;
+
+  &-content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &-tirle {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  &-desc {
+    color: #bfdbfe;
+    margin-bottom: 20px;
+  }
+
+  &-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  &-input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    border-radius: $border-radius;
+    outline: none;
+    padding: 12px 15px;
+  }
+
+  &-button {
+    background-color: $accent-color;
+    color: $text-gray-dark;
+    font-weight: 700;
+    padding: 12px 20px;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #f59e0b;
+    }
+  }
+}
+
+// -----------------------------
+// فوتر
+// -----------------------------
+.footer {
+  background-color: $bg-dark;
+  color: $text-light;
+  padding: 40px 0 20px;
+
+  &-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  &-column {
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #9ca3af;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  }
+
+  .social-links {
+    display: flex;
+    gap: 15px;
+
+    a {
+      color: #656e7e;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $text-light;
+      }
+    }
+  }
+
+  .footer-link li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links a {
+    color: #9ca3af;
+    font-size: 14px;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $text-light;
+    }
+  }
+
+  &-bottom {
+    border-top: 2px solid #374151;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &-bottom-text {
+    color: #9ca3af;
+    font-size: 14px;
+  }
+}
+
+.copyright {
+  text-align: center;
+  color: $text-gray-light;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background-color: $primary-color;
+  color: $text-light;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: $shadow-medium;
+  z-index: 99;
+}
+
+// -----------------------------
+// ریسپانسیو
+// -----------------------------
+@media (max-width: 768px) {
+  .top-bar-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-content {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  .search-bar {
+    order: 3;
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    margin-bottom: 5px;
+  }
+
+  .mega-menu {
+    position: static;
+    box-shadow: none;
+    padding: 10px 0;
+
+    &-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
